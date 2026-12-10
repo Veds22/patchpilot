@@ -101,12 +101,13 @@ class Proposal(BaseModel):
     patch: PatchEdit
 
 
-Outcome = Literal["patched", "pr_opened", "rejected", "failed", "step_limit",
+Outcome = Literal["patched", "pr_opened", "pr_failed", "rejected", "failed", "step_limit",
                   "token_budget", "nothing_to_fix", "error"]
 
 
 class RunSummary(BaseModel):
     outcome: Outcome
+    approval: Literal["approved", "rejected"] | None = None
     steps: int
     tokens: int
     diagnosis: Diagnosis | None = None

@@ -21,9 +21,9 @@ def test_step_limit_outcome_short_circuits():
 
 
 def test_verify_routing():
-    assert route_after_verify({}) == "agent"
-    assert route_after_verify({"outcome": "patched"}) == "finalize"
-
+    assert route_after_verify({}) == "agent"                      # retry loop
+    assert route_after_verify({"verified": True}) == "approval"   # tests pass -> human gate
+    assert route_after_verify({"outcome": "failed"}) == "finalize"
 
 def test_llm_cannot_supply_run_id():
     with pytest.raises(ValidationError):

@@ -15,6 +15,9 @@ class AgentState(TypedDict, total=False):
     retries: int               # verify -> agent loops used (budget: 1)
     guardrail_blocks: int      # proposals rejected by the path/diff guardrails
     injection_flagged: bool
+    verified: bool             # tests pass on the patched tree; the approval gate is next
+    approval: str | None       # "approved" | "rejected"
+    pr_url: str | None
     baseline: dict[str, Any]
     final_tests: dict[str, Any]
     diagnosis: dict[str, Any] | None

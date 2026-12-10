@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     max_patch_bytes: int = 4_000
 
     workdir: Path = Path("workdir")
+    checkpoint_db: Path = Path("workdir/checkpoints.sqlite")
     mcp_host: str = "127.0.0.1"
     mcp_port: int = 8765
 

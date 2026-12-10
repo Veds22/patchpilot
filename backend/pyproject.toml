@@ -3,6 +3,7 @@ name = "backend"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
+    "aiosqlite>=0.22.1",
     "fastapi>=0.166.0",
     "httpx>=0.29.0",
     "langchain-groq>=1.2.1",
@@ -29,6 +30,8 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 asyncio_mode = "auto"
+testpaths = ["tests"]
+norecursedirs = ["workdir", ".venv"]
 
 [tool.ruff]
 line-length = 100
